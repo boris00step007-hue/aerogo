@@ -790,11 +790,11 @@
   <div class="provider-bar">
     <span class="provider-label">Нейросеть</span>
     <div class="provider-switch" id="providerSwitch">
-      <button type="button" data-provider="gptoss" title="GPT-OSS-120B">GPT-OSS</button>
-      <button type="button" data-provider="cloudflare" class="active">Qwen</button>
+      <button type="button" data-provider="gptoss" class="active" title="GPT-OSS-120B">GPT-OSS</button>
+      <button type="button" data-provider="gemini">Gemini</button>
+      <button type="button" data-provider="cloudflare">Qwen</button>
       <button type="button" data-provider="llama" title="Llama 4 Scout">Llama</button>
       <button type="button" data-provider="gigachat">GigaChat</button>
-      <button type="button" data-provider="gemini">Gemini</button>
     </div>
     <select class="model-select" id="cfModel" hidden aria-label="Модель Cloudflare"></select>
   </div>
@@ -916,7 +916,7 @@
   let history = [];
   let busy = false;
   let providers = {};
-  let provider = localStorage.getItem('aerogo-provider-v2') || 'cloudflare';
+  let provider = localStorage.getItem('aerogo-provider-v2') || 'gptoss';
   let cfModels = [];
   let cfModel = localStorage.getItem('aerogo-cf-model-v2') || '';
   let transcript = [];
@@ -1440,7 +1440,7 @@
         button.title = info ? (info.available ? info.model : 'Ключ не задан') : 'Недоступно';
       });
       if (!providers[provider] || !providers[provider].available) {
-        provider = ['cloudflare', 'gptoss', 'llama', 'gigachat', 'gemini'].find((name) => providers[name] && providers[name].available) || 'gigachat';
+        provider = ['gptoss', 'gemini', 'cloudflare', 'llama', 'gigachat'].find((name) => providers[name] && providers[name].available) || 'gptoss';
       }
       renderCfModels(providers.cloudflare);
       setProvider(provider, false);
