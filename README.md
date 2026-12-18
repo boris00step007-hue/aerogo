@@ -16,17 +16,17 @@
 
 ## Выбор нейросети
 
-Под шапкой есть переключатель: **GPT-OSS · Qwen · Llama · GigaChat · Gemini**. Выбранная нейросеть отвечает на сообщения, её название и статус показаны в шапке. Выбор запоминается в браузере.
+Под шапкой есть переключатель: **GPT-OSS · Gemini · Qwen · Llama · GigaChat**. По умолчанию выбран GPT-OSS. Выбранная нейросеть отвечает на сообщения, её название и статус показаны в шапке. Выбор запоминается в браузере.
 
 Qwen, GPT-OSS и Llama работают через Cloudflare Workers AI. У Qwen одна модель — **Qwen3 27B**, поэтому дополнительный список моделей не показывается.
 
 | Нейросеть | Ключ в `.env` | Модель по умолчанию |
 | --- | --- | --- |
 | GPT-OSS | `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN` | `@cf/openai/gpt-oss-120b` |
+| Gemini | `GEMINI_API_KEY` | `gemini-3.5-flash` |
 | Qwen (Cloudflare Workers AI) | те же ключи Cloudflare | `@cf/qwen/qwen3.8-27b` |
 | Llama | те же ключи Cloudflare | `@cf/meta/llama-4-scout-17b-16e-instruct` |
 | GigaChat | `GIGACHAT_AUTH_KEY` | `GigaChat-2` |
-| Gemini | `GEMINI_API_KEY` | `gemini-3.5-flash` |
 
 - Ключ GigaChat — в кабинете [developers.sber.ru](https://developers.sber.ru/studio/workspaces/my-space/get/gigachat-api).
 - Ключ Gemini — в [aistudio.google.com/apikey](https://aistudio.google.com/apikey).
@@ -36,12 +36,11 @@ Qwen, GPT-OSS и Llama работают через Cloudflare Workers AI. У Qwe
 
 **Важно про Gemini:** Google не обслуживает запросы из России и отвечает `User location is not supported`. Ключ при этом может быть верным — нужен сервер или сеть в поддерживаемом регионе.
 
-Кнопка «Нарисовать» (эскиз БПЛА) использует выбранную нейросеть:
+Кнопка «Нарисовать» (эскиз БПЛА) по умолчанию рисует через GPT-OSS и Cloudflare Flux (`@cf/black-forest-labs/flux-1-schnell`): промпт автоматически переводится на английский моделью GPT-OSS, затем генерируется картинка. Это входит в бесплатные 10 000 Neurons.
 
-- **GigaChat** — встроенный `text2image`, работает по обычному ключу.
-- **GPT-OSS** — рисует через Cloudflare Flux (`@cf/black-forest-labs/flux-1-schnell`): промпт автоматически переводится на английский моделью GPT-OSS, затем генерируется картинка. Входит в бесплатные 10 000 Neurons.
+- **GPT-OSS**, **Qwen** и **Llama** — генерируют картинку через Cloudflare Flux. Qwen и Llama — текстовые модели, поэтому для картинок используется тот же путь GPT-OSS + Flux.
+- **GigaChat** — встроенный `text2image`, работает по обычному ключу. Используется только когда выбрана эта нейросеть.
 - **Gemini** — модель Nano Banana 3 (`gemini-nano-banana-3`). На бесплатном тарифе Google лимит на генерацию изображений — 0 запросов в день, нужен платный тариф; из России запросы дополнительно блокируются по региону.
-- **Qwen** и **Llama** — текстовые модели; для картинок используется GigaChat.
 
 ## Фотографии
 
