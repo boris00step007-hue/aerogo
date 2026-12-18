@@ -484,7 +484,7 @@ def ask_cloudflare_image(message):
 
 
 def ask_llm(provider, message, history, model=None):
-    provider = (provider or "gigachat").strip().lower()
+    provider = (provider or "gptoss").strip().lower()
     if provider == "gigachat":
         return ask_gigachat(message, history)
     if provider == "gemini":
@@ -629,15 +629,15 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_json(400, {"error": "Пустое сообщение"})
                 return
             if self.path == "/api/image":
-                provider = (data.get("provider") or "gigachat").strip().lower()
-                if provider == "gemini":
-                    self.send_json(200, ask_gemini_image(message))
-                elif provider == "gptoss":
-                    self.send_json(200, ask_cloudflare_image(message))
-                else:
+                provider = (data.get("provider") or "gptoss").strip().lower()
+                if provider == "gigachat":
                     self.send_json(200, ask_image(message))
+                elif provider == "gemini":
+                    self.send_json(200, ask_gemini_image(message))
+                else:
+                    self.send_json(200, ask_cloudflare_image(message))
             else:
-                provider = (data.get("provider") or "gigachat").strip().lower()
+                provider = (data.get("provider") or "gptoss").strip().lower()
                 model = (data.get("model") or "").strip()
                 if image:
                     self.send_json(200, {"reply": ask_gigachat_vision(message or "Что на этом фото?", image)})
